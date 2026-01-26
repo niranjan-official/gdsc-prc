@@ -12,11 +12,11 @@ import { EVENTS } from '@/constants/Events'
 import { notFound } from 'next/navigation'
 
 interface PageProps {
-    params: Promise<{ slug: string }>;
+    params: { slug: string };
 }
 
 const DynamicEventPage = ({ params }: PageProps) => {
-    const { slug } = use(params);
+    const { slug } = params;
     const [showRegistration, setShowRegistration] = useState(false)
     const event = EVENTS.find(e => e.slug === slug);
 
