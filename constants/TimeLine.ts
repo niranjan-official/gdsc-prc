@@ -1,5 +1,5 @@
 import { Timeline } from "@/types";
-import { Team_2020, Team_2022, Team_2023, Team_2024 } from "./Teams";
+import { Team_2020, Team_2022, Team_2023, Team_2024, Team_2025 } from "./Teams";
 
 // Add new Timeline in the end, also import the new team
 export const TimelineData: Timeline[] = [
@@ -30,5 +30,12 @@ export const TimelineData: Timeline[] = [
     year: 2024,
     members: Team_2024,
     color: "gdsc-3",
+  },
+  {
+    id: 5,
+    tenure: "2025-2026",
+    year: 2025,
+    members: Team_2025,
+    color: "gdsc-5",
   },
 ];

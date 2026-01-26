@@ -55,7 +55,7 @@ const About = () => {
                             </h2>
                         </FadeUp>
                         <FadeUp>
-                            <p className="text-lg md:text-xl text-neutral-300 max-w-4xl mx-auto leading-relaxed">
+                            <div className="text-lg md:text-xl text-neutral-300 max-w-4xl mx-auto leading-relaxed">
                                 We at{" "}
                                 <span className="font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-blue-600">
                                     GDGC-PRC
@@ -88,7 +88,7 @@ const About = () => {
                                     </span>{" "}
                                 </PointerHighlight>
                                 the developer culture.
-                            </p>
+                            </div>
                         </FadeUp>
                     </div>
 

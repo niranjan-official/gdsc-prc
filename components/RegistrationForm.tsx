@@ -28,7 +28,12 @@ interface RegistrationResponse {
   payment_status?: 'pending' | 'success' | 'failed'
 }
 
-const RegistrationForm = () => {
+interface RegistrationFormProps {
+  eventSlug: string;
+  paymentUrlBase?: string;
+}
+
+const RegistrationForm = ({ eventSlug, paymentUrlBase = 'https://snacker.in.net/event' }: RegistrationFormProps) => {
   const [currentStep, setCurrentStep] = useState(0)
   const [data, setData] = useState<RegistrationData>({
     name: '',
@@ -92,25 +97,25 @@ const RegistrationForm = () => {
   const validateRegNo = (regNo: string): { isValid: boolean; year?: number; batch?: string; error?: string } => {
     const regex = /^prc(\d{2})(cs|ca|csot)(\d{3})$/i
     const match = regNo.match(regex)
-    
+
     if (!match) {
       return { isValid: false, error: 'Invalid registration number format. Expected: prc<year><batch><id>' }
     }
-    
+
     const [, yearSuffix, batch, regId] = match
     const joiningYear = 2000 + parseInt(yearSuffix)
     // Inclusive academic year calculation: prc25 => Year 1, prc22 => Year 4
     const studentYear = (currentYear - joiningYear) + 1
-    
+
     // Only Year 1 and Year 2 allowed when reg no is provided
     if (studentYear < 1 || studentYear > 2) {
       return { isValid: false, error: 'Only Year 1 and Year 2 students are allowed' }
     }
-    
+
     if (!['cs', 'ca', 'csot'].includes(batch.toLowerCase())) {
       return { isValid: false, error: 'Invalid batch. Only cs, ca, and csot are allowed' }
     }
-    
+
     return { isValid: true, year: studentYear, batch: batch.toLowerCase() }
   }
 
@@ -120,23 +125,23 @@ const RegistrationForm = () => {
 
   const handleRegNoInput = (regNo: string) => {
     setData(prev => ({ ...prev, regNo }))
-    
+
     // Clear error when user starts typing
     if (regNo.length < 10) {
       setError(null)
       return
     }
-    
+
     if (regNo.length >= 10) {
       const validation = validateRegNo(regNo)
       if (validation.isValid) {
         // Map year numbers to display text
-        const yearText = validation.year === 1 ? 'First' : 
-                        validation.year === 2 ? 'Second' : 
-                        validation.year === 3 ? 'Third' : 'Fourth'
-        
-        setData(prev => ({ 
-          ...prev, 
+        const yearText = validation.year === 1 ? 'First' :
+          validation.year === 2 ? 'Second' :
+            validation.year === 3 ? 'Third' : 'Fourth'
+
+        setData(prev => ({
+          ...prev,
           regNo,
           year: yearText,
           batch: validation.batch!
@@ -145,8 +150,8 @@ const RegistrationForm = () => {
       } else {
         setError(validation.error!)
         // Clear the year and batch if validation fails
-        setData(prev => ({ 
-          ...prev, 
+        setData(prev => ({
+          ...prev,
           year: '',
           batch: ''
         }))
@@ -157,19 +162,19 @@ const RegistrationForm = () => {
   const handleNext = async () => {
     // Scroll to top when next button is clicked
     window.scrollTo({ top: 0, behavior: 'smooth' })
-    
+
     // Step 0 -> 1
     if (currentStep === 0) {
       setCurrentStep(prev => prev + 1)
       return
     }
-    
+
     // Step 1 -> 2
     if (currentStep === 1) {
       setCurrentStep(prev => prev + 1)
       return
     }
-    
+
     // Step 2 -> 3: Check for existing registration first
     if (currentStep === 2) {
       try {
@@ -179,10 +184,10 @@ const RegistrationForm = () => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: data.email })
         })
-        
+
         const result: RegistrationResponse = await response.json()
         setExistingRegistration(result)
-        
+
         if (result.exists) {
           if (result.payment_status === 'success') {
             setRegistrationComplete(true)
@@ -193,7 +198,7 @@ const RegistrationForm = () => {
             return
           }
         }
-        
+
         // No existing registration or payment not completed, proceed to next step
         setCurrentStep(prev => prev + 1)
       } catch (error) {
@@ -249,18 +254,18 @@ const RegistrationForm = () => {
     try {
       setLoading(true)
       setError(null)
-      
+
       const response = await fetch('/api/create-registration', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       })
-      
-             if (response.ok) {
-         // Registration successful - redirect to external payment website
-         const paymentUrl = `https://snacker.in.net/event/algorand?email=${encodeURIComponent(data.email)}`
-         window.location.href = paymentUrl
-       } else {
+
+      if (response.ok) {
+        // Registration successful - redirect to external payment website
+        const paymentUrl = `${paymentUrlBase}/${eventSlug}?email=${encodeURIComponent(data.email)}`
+        window.location.href = paymentUrl
+      } else {
         const errorData = await response.json()
         setError(errorData.error || 'Registration failed. Please try again.')
       }
@@ -273,7 +278,7 @@ const RegistrationForm = () => {
 
   const renderQuestion = () => {
     const question = questions[currentStep]
-    
+
     if (currentStep === 0 || currentStep === 1 || currentStep === 2) {
       return (
         <div className="space-y-4">
@@ -287,7 +292,7 @@ const RegistrationForm = () => {
         </div>
       )
     }
-    
+
     if (currentStep === 3) {
       return (
         <div className="space-y-4">
@@ -296,17 +301,16 @@ const RegistrationForm = () => {
               <button
                 key={option}
                 onClick={() => handleInputChange(option)}
-                className={`p-4 rounded-lg border transition-all ${
-                  data.hasRegNo === option
+                className={`p-4 rounded-lg border transition-all ${data.hasRegNo === option
                     ? 'border-neutral-500 bg-neutral-700/50'
                     : 'border-neutral-700 hover:border-neutral-600'
-                }`}
+                  }`}
               >
                 {option}
               </button>
             ))}
           </div>
-          
+
           {/* Show registration number input only after selecting "Yes" */}
           {data.hasRegNo === 'Yes' && (
             <div className="mt-4 pt-4 border-t border-neutral-700">
@@ -324,7 +328,7 @@ const RegistrationForm = () => {
         </div>
       )
     }
-    
+
     if (currentStep === 4) {
       return (
         <div className="space-y-4">
@@ -341,7 +345,7 @@ const RegistrationForm = () => {
               ))}
             </select>
           </div>
-          
+
           <div>
             <label className="block text-sm font-medium text-neutral-300 mb-2">Select your batch</label>
             <select
@@ -358,7 +362,7 @@ const RegistrationForm = () => {
         </div>
       )
     }
-    
+
     if (currentStep === 5) {
       return (
         <div className="space-y-4">
@@ -369,11 +373,10 @@ const RegistrationForm = () => {
                 <button
                   key={option}
                   onClick={() => setData(prev => ({ ...prev, foodPreference: option }))}
-                  className={`p-4 rounded-lg border transition-all ${
-                    data.foodPreference === option
+                  className={`p-4 rounded-lg border transition-all ${data.foodPreference === option
                       ? 'border-neutral-500 bg-neutral-700/50'
                       : 'border-neutral-700 hover:border-neutral-600'
-                  }`}
+                    }`}
                 >
                   {option}
                 </button>
@@ -397,7 +400,7 @@ const RegistrationForm = () => {
               className="w-full px-4 py-3 bg-neutral-800/50 border border-neutral-700 rounded-lg text-white placeholder-neutral-400 focus:outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/20 transition-all"
             />
           </div>
-          
+
           <div>
             <label className="block text-sm font-medium text-neutral-300 mb-2">GitHub Profile URL</label>
             <input
@@ -408,7 +411,7 @@ const RegistrationForm = () => {
               className="w-full px-4 py-3 bg-neutral-800/50 border border-neutral-700 rounded-lg text-white placeholder-neutral-400 focus:outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/20 transition-all"
             />
           </div>
-          
+
           <div>
             <label className="block text-sm font-medium text-neutral-300 mb-2">Do you have knowledge on Python or TypeScript?</label>
             <input
@@ -419,7 +422,7 @@ const RegistrationForm = () => {
               className="w-full px-4 py-3 bg-neutral-800/50 border border-neutral-700 rounded-lg text-white placeholder-neutral-400 focus:outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/20 transition-all"
             />
           </div>
-          
+
           <div>
             <label className="block text-sm font-medium text-neutral-300 mb-2">Your knowledge in Web3</label>
             <select
@@ -436,7 +439,7 @@ const RegistrationForm = () => {
         </div>
       )
     }
-    
+
     return null
   }
 
@@ -506,10 +509,10 @@ const RegistrationForm = () => {
             containerClassName="rounded-xl"
             as="button"
             className="dark:bg-black bg-white text-black dark:text-white"
-                         onClick={() => {
-               const paymentUrl = `https://snacker.in.net/event/algorand?email=${encodeURIComponent(data.email)}`
-               window.location.href = paymentUrl
-             }}
+            onClick={() => {
+              const paymentUrl = `${paymentUrlBase}/${eventSlug}?email=${encodeURIComponent(data.email)}`
+              window.location.href = paymentUrl
+            }}
           >
             Go to Payment
           </Button>
@@ -527,12 +530,14 @@ const RegistrationForm = () => {
         {/* Progress Bar */}
         <div className="mb-8">
           <div className="flex justify-between text-sm text-neutral-400 mb-2">
-            {(() => { const { displayStep, total } = getVisibleStepInfo(); return (
-              <>
-                <span>Step {displayStep} of {total}</span>
-                <span>{Math.round(getProgressPercentage())}%</span>
-              </>
-            ) })()}
+            {(() => {
+              const { displayStep, total } = getVisibleStepInfo(); return (
+                <>
+                  <span>Step {displayStep} of {total}</span>
+                  <span>{Math.round(getProgressPercentage())}%</span>
+                </>
+              )
+            })()}
           </div>
           <div className="w-full bg-neutral-800 rounded-full h-2">
             <motion.div
@@ -555,12 +560,12 @@ const RegistrationForm = () => {
             className="mb-8"
           >
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">
-              {questions[currentStep]?.question || 
-               (currentStep === 4 ? 'Select your details' : 
-                currentStep === 5 ? 'Food preference' : 
-                currentStep === 6 ? 'Additional Information' : '')}
+              {questions[currentStep]?.question ||
+                (currentStep === 4 ? 'Select your details' :
+                  currentStep === 5 ? 'Food preference' :
+                    currentStep === 6 ? 'Additional Information' : '')}
             </h2>
-            
+
             {renderQuestion()}
           </motion.div>
         </AnimatePresence>
@@ -586,23 +591,23 @@ const RegistrationForm = () => {
           >
             Back
           </Button>
-                     {currentStep < 6 ? (
-             <Button
-               containerClassName="rounded-xl"
-               as="button"
-               className={`dark:bg-black bg-white text-black dark:text-white ${!canProceed() || loading ? 'opacity-50 cursor-not-allowed' : ''}`}
-               onClick={!canProceed() || loading ? undefined : handleNext}
-             >
-               {loading && currentStep === 2 ? (
-                 <div className="flex items-center">
-                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                   Checking...
-                 </div>
-               ) : (
-                 'Next'
-               )}
-             </Button>
-           ) : (
+          {currentStep < 6 ? (
+            <Button
+              containerClassName="rounded-xl"
+              as="button"
+              className={`dark:bg-black bg-white text-black dark:text-white ${!canProceed() || loading ? 'opacity-50 cursor-not-allowed' : ''}`}
+              onClick={!canProceed() || loading ? undefined : handleNext}
+            >
+              {loading && currentStep === 2 ? (
+                <div className="flex items-center">
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Checking...
+                </div>
+              ) : (
+                'Next'
+              )}
+            </Button>
+          ) : (
             <Button
               containerClassName="rounded-xl"
               as="button"
