@@ -3,6 +3,7 @@ export interface AgendaItem {
     title: string;
     speaker?: string;
     description?: string[];
+    prerequisites?: string[];
     type: 'talk session' | 'workshop' | 'break' | 'networking' | 'inauguration';
 }
 
@@ -29,6 +30,7 @@ export interface Event {
     };
     category?: 'web3' | 'ai' | 'career' | 'workshop' | 'other';
     agenda?: AgendaItem[];
+    regfees?: number;
 }
 
 export const EVENTS: Event[] = [
@@ -60,7 +62,7 @@ export const EVENTS: Event[] = [
         id: 'googlify-2026-02-07',
         slug: "googlify",
         title: "GOOGLIFY",
-        description: "GDGoC PRC Flagship event",
+        description: "GDGoC PRC Flagship Event",
         date: "07 February 2026",
         time: "9:30 AM, Saturday",
         location: "Providence College of Engineering",
@@ -73,7 +75,7 @@ export const EVENTS: Event[] = [
             status: 'open',
             method: 'external',
             maxSeats: 60,
-            externalUrl: 'https://forms.gle/2WZJZJZJZJZJZJZJ',
+            externalUrl: 'https://forms.gle/5XrQpJjzqFLBpNme7',
             platformName: 'Google Forms'
         },
         details: [
@@ -88,9 +90,9 @@ export const EVENTS: Event[] = [
                 title: "Ascend with AI",
                 speaker: "Josel Xavier",
                 description: [
-                    "Career roadmap and learning path in AI, ",
-                    "Department wise applications of AI, ",
-                    "Tools, resources and industry trends.",
+                    "Career roadmap and learning path in AI",
+                    "Department wise applications of AI",
+                    "Tools, resources and industry trends",
                 ],
                 type: "talk session"
             },
@@ -99,13 +101,19 @@ export const EVENTS: Event[] = [
                 title: "Git with Gemini",
                 speaker: "Maheshwar Anup",
                 description: [
-                    "Basic introduction to Git, ",
-                    "Using antigravity mcp servers, ",
-                    "Building a professional s/w project using Git and Gemini"
+                    "Basic introduction to Git and Git commands",
+                    "Using antigravity mcp servers",
+                    "Building an innovative project using Git and Gemini"
+                ],
+                prerequisites: [
+                    "Github account",
+                    "Laptop with preinstalled git cli and antigravity",
+                    "Mobile hotspot and nodejs ( For mcp server access )"
                 ],
                 type: "workshop"
             }
-        ]
+        ],
+        regfees: 200.0
     },
     {
         id: 'tech-winter-break-2024',

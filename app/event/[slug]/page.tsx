@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { motion, AnimatePresence } from 'framer-motion'
 import { DotBackground } from '@/components/ui/DotBackground'
 import { Spotlight } from '@/components/ui/spotlight-new'
-import { Calendar, Clock, MapPin, ExternalLink, ArrowLeft } from 'lucide-react'
+import { Calendar, Clock, MapPin, ExternalLink, ArrowLeft, IndianRupee } from 'lucide-react'
 import { EVENTS } from '@/constants/Events'
 import { notFound } from 'next/navigation'
 
@@ -201,6 +201,17 @@ const DynamicEventPage = ({ params }: PageProps) => {
                                                 <p className="text-sm">{event.location}</p>
                                             </div>
                                         </div>
+                                        {event.regfees && (
+                                            <div className="flex items-start gap-3">
+                                                <div className="p-2 rounded-lg bg-white/10 border border-white/10 backdrop-blur-sm">
+                                                    <IndianRupee className="w-4 h-4 text-white/90" />
+                                                </div>
+                                                <div>
+                                                    <p className="text-xs uppercase tracking-wider text-neutral-400">Registration Fee</p>
+                                                    <p className="text-sm">₹{event.regfees}</p>
+                                                </div>
+                                            </div>
+                                        )}
                                     </div>
                                 </div>
                             </div>
@@ -249,7 +260,29 @@ const DynamicEventPage = ({ params }: PageProps) => {
                                                     <p className="text-blue-400 font-mono text-sm mb-1">{item.time}</p>
                                                     <h3 className="text-lg font-semibold text-white mb-1 uppercase tracking-tight">{item.title}</h3>
                                                     {item.speaker && <p className="text-neutral-400 text-sm mb-2">Speaker: {item.speaker}</p>}
-                                                    {item.description && <p className="text-neutral-300 text-sm leading-relaxed">{item.description}</p>}
+                                                    {item.description && item.description.length > 0 && (
+                                                        <ul className="space-y-1.5 mt-2">
+                                                            {item.description.map((point, idx) => (
+                                                                <li key={idx} className="flex items-start gap-2 text-neutral-300 text-sm leading-relaxed">
+                                                                    <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 flex-shrink-0" />
+                                                                    <span>{point}</span>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    )}
+                                                    {item.prerequisites && item.prerequisites.length > 0 && (
+                                                        <div className="mt-3">
+                                                            <p className="text-amber-400 text-xs font-semibold uppercase tracking-wider mb-1.5">Prerequisites:</p>
+                                                            <ul className="space-y-1.5">
+                                                                {item.prerequisites.map((prereq, idx) => (
+                                                                    <li key={idx} className="flex items-start gap-2 text-neutral-300 text-sm leading-relaxed">
+                                                                        <span className="w-1.5 h-1.5 bg-amber-500 rounded-full mt-1.5 flex-shrink-0" />
+                                                                        <span>{prereq}</span>
+                                                                    </li>
+                                                                ))}
+                                                            </ul>
+                                                        </div>
+                                                    )}
                                                 </div>
                                             </motion.div>
                                         ))}
@@ -339,6 +372,17 @@ const DynamicEventPage = ({ params }: PageProps) => {
                                                         <p className="text-lg font-medium">{event.location}</p>
                                                     </div>
                                                 </div>
+                                                {event.regfees && (
+                                                    <div className="flex items-start gap-4">
+                                                        <div className="p-3 rounded-xl bg-white/10 border border-white/10 backdrop-blur-sm">
+                                                            <IndianRupee className="w-5 h-5 text-white/90" />
+                                                        </div>
+                                                        <div>
+                                                            <p className="text-xs uppercase tracking-widest text-neutral-500 mb-1">Registration Fee</p>
+                                                            <p className="text-lg font-medium">₹{event.regfees}</p>
+                                                        </div>
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
                                     </div>
@@ -392,8 +436,28 @@ const DynamicEventPage = ({ params }: PageProps) => {
                                                                         <span className="text-neutral-600 italic">Speaker:</span> {item.speaker}
                                                                     </p>
                                                                 )}
-                                                                {item.description && (
-                                                                    <p className="text-sm text-neutral-400 font-light leading-snug">{item.description}</p>
+                                                                {item.description && item.description.length > 0 && (
+                                                                    <ul className="space-y-1.5 mt-2">
+                                                                        {item.description.map((point, idx) => (
+                                                                            <li key={idx} className="flex items-start gap-2.5 text-sm text-neutral-400 font-light leading-snug">
+                                                                                <span className="w-1.5 h-1.5 bg-blue-400/60 rounded-full mt-1.5 flex-shrink-0" />
+                                                                                <span>{point}</span>
+                                                                            </li>
+                                                                        ))}
+                                                                    </ul>
+                                                                )}
+                                                                {item.prerequisites && item.prerequisites.length > 0 && (
+                                                                    <div className="mt-3">
+                                                                        <p className="text-amber-400/90 text-xs font-semibold uppercase tracking-wider mb-1.5">Prerequisites:</p>
+                                                                        <ul className="space-y-1.5">
+                                                                            {item.prerequisites.map((prereq, idx) => (
+                                                                                <li key={idx} className="flex items-start gap-2.5 text-sm text-neutral-400 font-light leading-snug">
+                                                                                    <span className="w-1.5 h-1.5 bg-amber-400/60 rounded-full mt-1.5 flex-shrink-0" />
+                                                                                    <span>{prereq}</span>
+                                                                                </li>
+                                                                            ))}
+                                                                        </ul>
+                                                                    </div>
                                                                 )}
                                                             </div>
                                                         </motion.div>

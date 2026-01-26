@@ -15,6 +15,74 @@ export const Team_[YEAR] : TeamMember[] = [
   }
 ]
 */
+export const Team_2025: TeamMember[] = [
+  {
+    id: 1,
+    name: "Praise S Thomas",
+    designation: "Organizer",
+    image: "/images/team/2025/praise.jpg",
+  },
+  {
+    id: 2,
+    name: "Anuja Radhakrishnan",
+    designation: "Chapter Advisor",
+    image: "/images/team/2025/anuja.jpg",
+  },
+  {
+    id: 3,
+    name: "Abin Thomas Jinu",
+    designation: "Community Mentor",
+    image: "/images/team/2024/abin.jpg",
+  },
+  {
+    id: 4,
+    name: "Joel Mathews Roby",
+    designation: "Media Facilitator",
+    image: "/images/team/2025/joel.jpg",
+  },
+  {
+    id: 5,
+    name: "Maheshwar Anup",
+    designation: "Web Lead",
+    image: "/images/team/2024/maheshwar.jpg",
+  },
+  {
+    id: 6,
+    name: "Shreya Sreekumar",
+    designation: "Event Coordinator",
+    image: "/images/team/2024/shreya.jpg",
+  },
+  {
+    id: 7,
+    name: "Ayisha Sulthana Ashraf",
+    designation: "Tech Facilitator",
+    image: "/images/team/2025/ayisha.jpg",
+  },
+  {
+    id: 8,
+    name: "Nadia Nuzrele",
+    designation: "Content Lead",
+    image: "/images/team/2025/nadia.jpg",
+  },
+  {
+    id: 9,
+    name: "Abna Parveen P",
+    designation: "Design Lead",
+    image: "/images/team/2024/abna.jpg",
+  },
+  {
+    id: 10,
+    name: "Angela Aleena Benoy",
+    designation: "Content Co-Lead",
+    image: "/images/team/2024/angela.jpg",
+  },
+  {
+    id: 11,
+    name: "Melvin Mathews",
+    designation: "Design Co-Lead",
+    image: "/images/team/2025/melvin.jpg",
+  },
+]
 export const Team_2024: TeamMember[] = [
   {
     id: 1,
