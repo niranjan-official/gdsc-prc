@@ -16,7 +16,7 @@ interface PageProps {
 }
 
 const DynamicEventPage = ({ params }: PageProps) => {
-    const { slug } = params;
+    const { slug } = use(params);
     const [showRegistration, setShowRegistration] = useState(false)
     const event = EVENTS.find(e => e.slug === slug);
 
